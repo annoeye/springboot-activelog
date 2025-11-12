@@ -1,0 +1,7 @@
+# Kế thừa từ image Oracle chính thức
+FROM container-registry.oracle.com/database/express:21.3.0-xe
+
+# Copy file SQL vào thư mục khởi động đặc biệt của Oracle.
+# Mọi file .sql hoặc .sh trong thư mục này sẽ tự động được chạy
+# khi container được tạo và khởi tạo database lần đầu tiên.
+COPY init-user.sql /opt/oracle/scripts/startup/

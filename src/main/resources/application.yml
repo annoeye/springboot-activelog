@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: springboot-activelog
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1522/XEPDB1
+    username: activelog_db
+    password: j90tAIfTTUkKXi68r23fAu
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+logging:
+  pattern:
+    console: "%boldYellow(%d{HH:mm:ss.SSS}) %boldMagenta(%d{yyyy-MM-dd}) %green([%thread]) %highlight(%-5level) %cyan(%logger{36}) %magenta([%file:%line]) %yellow(-) %msg%n"
+  level:
+    org.hibernate: WARN
+    org.apache.kafka.clients.admin.AdminClientConfig: WARN
+    org.apache.kafka.clients.consumer.ConsumerConfig: WARN
+    org.apache.kafka.clients.producer.ProducerConfig: WARN
+server:
+  port: 8081

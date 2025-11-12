@@ -1,0 +1,44 @@
+services:
+  spring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: springboot-activelog-app
+    ports:
+      - "8081:8081"
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@oracle-db:1521/XEPDB1
+      SPRING_DATASOURCE_USERNAME: activelog_db
+      SPRING_DATASOURCE_PASSWORD: j90tAIfTTUkKXi68r23fAu
+    networks:
+      - springboot-activelog-network
+
+  oracle-db:
+    build:
+      context: ./oracle_setup
+      dockerfile: Dockerfile.oracle
+    container_name: springboot-activelog-oracle
+    environment:
+      ORACLE_PWD: j90tAIfTTUkKXi68r23fAu
+    ports:
+      - "1522:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./oracle_setup/init-user.sql:/container-entrypoint-initdb.d/init-user.sql
+    healthcheck:
+      test: ["CMD", "tnsping", "XE", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - springboot-activelog-network
+
+volumes:
+  oracle-data:
+
+networks:
+  springboot-activelog-network:
+    driver: bridge
